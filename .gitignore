@@ -1,0 +1,21 @@
+# Données
+*/data/*
+!*/data/.gitkeep
+
+# Logs
+*.log
+airflow/logs/*
+
+# Environnement
+.env
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+
+# Docker
+*.pid
+*.sock
+
+# IDE
+.vscode/
+.idea/

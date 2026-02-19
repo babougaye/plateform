@@ -1,0 +1,34 @@
+NAMES             STATUS                     PORTS
+spark_worker      Up 8 minutes               0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+postgres_source   Up 8 minutes (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+api_source        Up 8 minutes (unhealthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+minio_storage     Up 8 minutes (healthy)     0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+spark_master      Up 8 minutes (healthy)     0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+mongodb_source    Up 8 minutes (healthy)     0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+
+
+
+
+# PostgreSQL
+docker restart postgres_source
+
+# MongoDB
+docker restart mongodb_source
+
+# MinIO
+docker restart minio_storage
+
+# API
+docker restart api_source
+
+# Spark Master
+docker restart spark_master
+
+# Spark Worker
+docker restart spark_worker
+
+# Adminer
+docker restart adminer
+
+# pgAdmin (si vous l'avez)
+docker restart pgadmin
